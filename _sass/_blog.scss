@@ -854,6 +854,7 @@ a.di-back {
 
 @media (max-width: 600px) {
   .di-trio { gap: 0.6rem; }
+  .di-trio-stack { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
   .di-panel-title { align-items: flex-start; min-height: 2.7em; font-size: 0.6rem; letter-spacing: 0.08em; }
   .di-panel-title .di-key { margin-top: 0.15em; }
 }
@@ -1131,3 +1132,8 @@ a.di-back {
   font-style: italic;
   font-size: 1.15em;
 }
+
+/* Marks and layouts added for the reinforcement learning note ---------------*/
+.di-gap-top { margin-top: 1.75rem; }
+.di-steps { flex-wrap: wrap; }
+.di-steps .di-segmented { flex-wrap: wrap; border-radius: 16px; }

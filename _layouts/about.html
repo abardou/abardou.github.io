@@ -2,65 +2,72 @@
 layout: default
 ---
 
-<!-- about.html -->
-      <div class="post">
-        <header class="post-header">
-          <h1 class="post-title">
-           {% if site.title == "blank" -%}<span class="font-weight-bold">{{ site.first_name }}</span> {{ site.middle_name }} {{ site.last_name }}{%- else -%}{{ site.title }}{%- endif %}
-          </h1>
-          <p class="desc">{{ page.subtitle }}</p>
-        </header>
+<!-- about.html: the front page. The intro and research sections live in _pages/about.md. -->
+<div class="home">
 
-        <article>
-          {% if page.profile -%}
-          <div class="profile float-{%- if page.profile.align == 'left' -%}left{%- else -%}right{%- endif -%}">
-            {%- if page.profile.image %}
-              {%- assign profile_image_path = page.profile.image | prepend: 'assets/img/' -%}
+  {{ content }}
 
-              {% if page.profile.image_circular %}
-                {%- assign profile_image_class = "img-fluid z-depth-1 rounded-circle" -%}
-              {% else %}
-                {%- assign profile_image_class = "img-fluid z-depth-1 rounded" -%}
-              {% endif %}
-
-              {% include figure.html 
-              path=profile_image_path 
-              class=profile_image_class
-              alt=page.profile.image -%}
-            {% endif -%}
-            {%- if page.profile.address %}
-            <div class="address">
-              {{ page.profile.address }}
-            </div>
-            {%- endif %}
-          </div>
+  {% if page.notes -%}
+  <!-- Latest notes from the blog -->
+  <section class="home-section home-notes" aria-labelledby="home-notes-title">
+    <p class="home-label">{% include blog/emblem.html variant="mark" %} {{ site.blog_name }}</p>
+    <h2 class="home-h2" id="home-notes-title">{{ site.blog_description }}</h2>
+    <p class="home-section-intro">I also write about my research and the ideas around it, in notes with figures you can play with.</p>
+    <ol class="home-notes-list">
+      {%- for post in site.posts limit: page.notes %}
+      {%- assign read_time = post.content | strip_html | number_of_words | divided_by: 200 | plus: 1 -%}
+      {%- assign href = post.url | relative_url -%}
+      {%- if post.redirect -%}
+        {%- if post.redirect contains '://' -%}{%- assign href = post.redirect -%}{%- else -%}{%- assign href = post.redirect | relative_url -%}{%- endif -%}
+      {%- endif %}
+      <li>
+        <a class="home-note" href="{{ href }}">
+          <span class="home-note-title">{{ post.title }}</span>
+          {%- if post.description %}
+          <span class="home-note-dek">{{ post.description | strip_html | truncatewords: 26 }}</span>
           {%- endif %}
+          <span class="home-note-meta">
+            <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %Y" }}</time>
+            <span>{{ read_time }} min read</span>
+            {%- if post.interactive %}<span>Interactive</span>{% endif %}
+          </span>
+        </a>
+      </li>
+      {%- endfor %}
+    </ol>
+    <a class="home-more" href="{{ '/blog/' | relative_url }}">All notes <span aria-hidden="true">&rarr;</span></a>
+  </section>
+  {%- endif %}
 
-          <div class="clearfix">
-            {{ content }}
-          </div>
+  {% if page.selected_papers -%}
+  <!-- Selected papers -->
+  <section class="home-section home-papers">
+    {%- include selected_papers.html %}
+    <a class="home-more" href="{{ '/publications/' | relative_url }}">All publications <span aria-hidden="true">&rarr;</span></a>
+  </section>
+  {%- endif %}
 
-          {% if page.news -%}
-          <!-- News -->
-          {%- include news.html %}
-          {%- endif %}
-          {% if page.selected_papers -%}
-            <!-- Selected papers -->
-            {%- include selected_papers.html %}
-          {%- endif %}
-          {%- if page.social %}
-          <!-- Social -->
-          <div class="social">
-            <div class="contact-icons">
-            {% include social.html %}
-            </div>
+  {% if page.news -%}
+  <!-- News -->
+  <section class="home-section home-news">
+    {%- include news.html %}
+  </section>
+  {%- endif %}
 
-            <div class="contact-note">
-              {{ site.contact_note }}
-            </div>
-            
-          </div>
-          {%- endif %}
-        </article>
+  {%- if page.social %}
+  <!-- Social -->
+  <div class="social">
+    <div class="contact-icons">
+    {% include social.html %}
+    </div>
+    <div class="contact-note">
+      {{ site.contact_note }}
+    </div>
+  </div>
+  {%- endif %}
 
 </div>
+
+{%- for script in page.scripts %}
+<script src="{{ script | relative_url }}" defer></script>
+{%- endfor %}

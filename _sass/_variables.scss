@@ -23,6 +23,10 @@ $pink-color:          #f92080 !default;
 $pink-color-light:    #ffdddd !default;
 $yellow-color:        #efcc00 !default;
 
+// Site accent, shared with the Docta Ignorantia blog (_blog.scss) and the front page (_home.scss).
+$accent-color:        #2f44d3 !default;
+$accent-color-dark:   #96a4ff !default;
+
 $grey-color:          #828282 !default;
 $grey-color-light:    lighten($grey-color, 40%);
 $grey-color-dark:     #1C1C1D;
